@@ -13,14 +13,14 @@
     "intro": "Java, Spring Boot மற்றும் Angular கொண்டு பெரிய மருத்துவமனை மென்பொருள்களை உருவாக்கி நவீனமயமாக்குகிறேன்.",
     "photo": "images/jack-photo.png",
     "photoAlt": "ஜெகதீஸ் ஜெயராஜ்",
-    "qrImage": "images/portfolio-qr.png"
+    "siteUrl": "https://jagadesh-dev.vercel.app/"
   },
 
   "links": {
     "email": "jagadeshjayaraj11@gmail.com",
     "github":   { "label": "GitHub",   "url": "https://github.com/jagadeshjayarajgit" },
     "linkedin": { "label": "LinkedIn", "url": null },
-    "resume":   { "label": "சுயவிவரக் குறிப்பு (Résumé)",   "url": null }
+    "resume":   { "label": "சுயவிவரக் குறிப்பு (Résumé)",   "url": "JAGADESH_JAYARAJ_RESUME.pdf" }
   },
 
   "nav": [

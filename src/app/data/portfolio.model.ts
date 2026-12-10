@@ -8,7 +8,7 @@ export interface Logo { image?: string | null; monogram?: string; color: PillCol
 export interface Profile {
   name: string; role: string; city: string; timeZone: string;
   intro: string; photo: string; photoAlt: string;
-  qrImage?: string | null;
+  siteUrl?: string | null;
 }
 export interface Links { email: string; github: Link; linkedin: Link; resume: Link; }
 
@@ -58,3 +58,4 @@ export interface Portfolio {
   footer: { text: string };
 }
 export const PORTFOLIO: Portfolio = data as Portfolio;
+export const RESUME_FILE_NAME = (PORTFOLIO.links.resume.url || 'resume.pdf').split('/').pop() || 'resume.pdf';

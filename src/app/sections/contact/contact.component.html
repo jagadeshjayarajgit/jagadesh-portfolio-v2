@@ -5,7 +5,7 @@
     <app-pill color="g" [href]="'mailto:' + email" [cls]="btn">{{ email }}</app-pill>
     <app-pill color="y" [button]="true" [cls]="btn" (pressed)="copyEmail()">Copy email</app-pill>
     @for (link of links; track link.label) {
-      <app-pill [color]="link.color" [href]="link.url" [external]="true" [cls]="btn">{{ link.label }}</app-pill>
+      <app-pill [color]="link.color" [href]="link.url" [external]="true" [download]="link.download || null" [cls]="btn">{{ link.label }}</app-pill>
     }
   </div>
 </section>

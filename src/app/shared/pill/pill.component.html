@@ -1,8 +1,9 @@
 <ng-template #content><ng-content /></ng-template>
 @if (href) {
   <a [href]="href" [class]="classes"
-     [attr.target]="external ? '_blank' : null"
-     [attr.rel]="external ? 'noopener' : null"><ng-container [ngTemplateOutlet]="content" /></a>
+     [attr.download]="download"
+     [attr.target]="external && !download ? '_blank' : null"
+     [attr.rel]="external && !download ? 'noopener' : null"><ng-container [ngTemplateOutlet]="content" /></a>
 } @else if (button) {
   <button type="button" [class]="classes" (click)="pressed.emit()"><ng-container [ngTemplateOutlet]="content" /></button>
 } @else {

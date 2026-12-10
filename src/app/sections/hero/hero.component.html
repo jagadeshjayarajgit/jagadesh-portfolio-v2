@@ -11,8 +11,8 @@
                class="h-full w-full origin-[70%_5%] scale-[1.45] object-cover object-[50%_250%]">
         </span>
         <span class="absolute inset-0 flex flex-col items-center justify-center gap-1.5 overflow-hidden rounded-[18px] bg-white p-2.5 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.35)] ring-1 ring-line [backface-visibility:hidden] [transform:rotateY(180deg)] md:gap-2 md:rounded-[24px] md:p-3">
-          @if (qrSrc) {
-            <img [src]="qrSrc" alt="QR code linking to this portfolio" width="124" height="124" loading="lazy"
+          @if (qrSrc$ | async; as qrSrc) {
+            <img [src]="qrSrc" alt="QR code linking to this portfolio" width="124" height="124"
                  class="aspect-square w-full object-contain">
           }
           <span class="font-mono text-[9.5px] uppercase tracking-[.08em] text-[#3a4989] md:text-[10.5px]">Scan to visit</span>
@@ -30,7 +30,7 @@
     <p class="col-span-2 max-w-[620px] text-[15.5px] leading-[1.65] text-soft md:col-span-1 md:col-start-2 md:row-start-3 md:mt-4 md:text-[16px]">{{ profile.intro }}</p>
     <div class="col-span-2 flex gap-2 md:col-span-1 md:col-start-2 md:row-start-4 md:mt-4 md:flex-wrap">
       @for (link of heroLinks; track link.label) {
-        <app-pill [color]="link.color" [href]="link.url" [external]="link.external"
+        <app-pill [color]="link.color" [href]="link.url" [external]="link.external" [download]="link.download || null"
                   cls="min-h-11 min-w-0 flex-1 [--pill-px:8px] md:min-h-0 md:flex-none md:[--pill-px:16px] md:[--pill-py:7px]">{{ link.label }}</app-pill>
       }
       <app-pill color="v" [button]="true" (pressed)="openCard()"

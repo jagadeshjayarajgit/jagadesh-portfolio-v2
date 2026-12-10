@@ -13,14 +13,14 @@
     "intro": "I build and modernise enterprise hospital software with Java, Spring Boot and Angular.",
     "photo": "images/jack-photo.png",
     "photoAlt": "Jagadesh Jayaraj",
-    "qrImage": "images/portfolio-qr.png"
+    "siteUrl": "https://jagadesh-dev.vercel.app/"
   },
 
   "links": {
     "email": "jagadeshjayaraj11@gmail.com",
     "github":   { "label": "GitHub",   "url": "https://github.com/jagadeshjayarajgit" },
     "linkedin": { "label": "LinkedIn", "url": null },
-    "resume":   { "label": "Résumé",   "url": null }
+    "resume":   { "label": "Resume",   "url": "JAGADESH_JAYARAJ_RESUME.pdf" }
   },
 
   "nav": [
@@ -32,8 +32,9 @@
   ],
 
   "about": [
-    "I'm a software developer based in Chennai with two years of experience building enterprise web applications for a large hospital network, covering patient records, inventory management, clinical workflows and role-based approval systems.",
-    "I work mainly with Java, Spring Boot, Angular and a microservices architecture, and I enjoy turning slow legacy systems into fast, stable ones. Outside work I build backend systems of my own, like a multi-tenant IAM platform and a fair virtual queue engine. I started with Java backend training at bridgelabz after studying Computer Science and Engineering at SRM Institute of Science and Technology."
+    "Software developer with 2 years of experience building enterprise web applications that support a large hospital network spanning patient records, inventory management, and role-based approval systems.",
+    "Proficient in Java, Spring Boot, Angular, and microservices architecture, with a track record of delivering measurable impact, including a 50% improvement in report retrieval for 500+ healthcare professionals.",
+    "Experienced in building enterprise healthcare software across patient management, clinical workflows, and multi-role hospital operations."
   ],
 
   "timeline": [

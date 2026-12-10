@@ -15,6 +15,7 @@ export class PillComponent {
   @Input() size: 'sm' | 'md' = 'md';
   @Input() href: string | null = null;
   @Input() external = false;
+  @Input() download: string | null = null;
   @Input() button = false;
   @Input() cls = '';
   @Output() pressed = new EventEmitter<void>();
