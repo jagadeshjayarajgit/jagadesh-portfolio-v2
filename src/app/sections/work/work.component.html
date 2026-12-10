@@ -1,0 +1,15 @@
+<section id="work" class="mt-12 md:mt-16">
+  <app-section-heading label="Work" />
+  <div class="-mt-2 mb-6 flex items-start gap-4">
+    <p class="flex-1 text-[13.5px] leading-[1.55] text-muted">Projects, grouped by where I built them. Tap a project for the details.</p>
+    <button type="button" (click)="toggleAll()"
+            class="shrink-0 py-0.5 font-mono text-[12px] text-soft underline underline-offset-4 hover:text-text">
+      {{ allOpen ? 'Collapse all' : 'Expand all' }}
+    </button>
+  </div>
+  <div class="flex flex-col gap-[30px] md:gap-9">
+    @for (group of groups; track group.id) {
+      <app-work-group [group]="group" [openIds]="openProjects" (toggled)="setOpen($event.id, $event.open)" />
+    }
+  </div>
+</section>

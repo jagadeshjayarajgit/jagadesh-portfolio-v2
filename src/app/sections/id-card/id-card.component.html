@@ -1,0 +1,118 @@
+<dialog #dialog aria-labelledby="id-card-name" (close)="onClose()" (click)="onDialogClick($event, dialog)"
+        class="m-auto w-[min(94vw,700px)] max-w-none overflow-visible bg-transparent p-0 text-text backdrop:bg-black/55 backdrop:backdrop-blur-[3px]">
+  <div class="id-card-in">
+    <div class="mb-3 flex justify-end">
+      <button type="button" (click)="close()" aria-label="Close card"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-card text-soft shadow-sm transition-colors hover:text-text">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="[perspective:1400px]">
+      <div [class]="'grid transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] [transform-style:preserve-3d] '
+                    + (flipped ? '[transform:rotateY(180deg)]' : '')">
+
+        <section [attr.aria-hidden]="flipped" [attr.inert]="flipped ? '' : null"
+                 class="[grid-area:1/1] rounded-[22px] border border-line bg-card p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.5)] [-webkit-backface-visibility:hidden] [backface-visibility:hidden] md:p-6">
+          <div class="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[.1em] text-muted">
+            <span class="inline-flex items-center gap-2">
+              <span class="pastel c-v h-2 w-6 rounded-full" aria-hidden="true"></span>{{ label }}
+            </span>
+            <span>1 / 2</span>
+          </div>
+
+          <div class="mt-4 grid grid-cols-[96px_minmax(0,1fr)] gap-3.5 md:grid-cols-[170px_minmax(0,1fr)] md:gap-6">
+            <div class="aspect-[3/4] w-full self-start overflow-hidden rounded-2xl bg-black ring-1 ring-line">
+              <img [src]="profile.photo" [alt]="profile.photoAlt" width="170" height="227"
+                   class="h-full w-full origin-[70%_5%] scale-[1.45] object-cover object-[50%_250%]">
+            </div>
+
+            <div class="min-w-0">
+              <h2 id="id-card-name" class="text-[19px] font-bold leading-tight tracking-[-0.02em] md:text-[24px]">{{ profile.name }}</h2>
+              <p class="mt-0.5 text-[12.5px] text-soft md:text-[14px]">{{ profile.role }}</p>
+              <p class="mt-2 text-[13px] leading-[1.55] text-soft md:text-[14px]">{{ profile.intro }}</p>
+
+              <p [class]="sectionLabel">Timeline</p>
+              <ol class="ml-1 space-y-2.5 border-l border-line pl-4">
+                @for (entry of timeline; track entry.id) {
+                  <li [class]="'c-' + entry.color + ' relative'">
+                    <span class="absolute -left-[22px] top-[5px] h-2.5 w-2.5 rounded-full bg-[var(--cf)] ring-4 ring-card" aria-hidden="true"></span>
+                    <p class="text-[13px] font-semibold leading-snug md:text-[14px]">{{ entry.org }}</p>
+                    <p class="text-[11.5px] leading-snug text-muted md:text-[12px]">{{ entry.subtitle }}</p>
+                  </li>
+                }
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section [attr.aria-hidden]="!flipped" [attr.inert]="flipped ? null : ''"
+                 class="[grid-area:1/1] rounded-[22px] border border-line bg-card p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.5)] [-webkit-backface-visibility:hidden] [backface-visibility:hidden] [transform:rotateY(180deg)] md:p-6">
+          <div class="flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[.1em] text-muted">
+            <span class="inline-flex items-center gap-2">
+              <span class="pastel c-g h-2 w-6 rounded-full" aria-hidden="true"></span>{{ label }}
+            </span>
+            <span>2 / 2</span>
+          </div>
+
+          <div class="mt-4 grid grid-cols-[96px_minmax(0,1fr)] gap-3.5 md:grid-cols-[170px_minmax(0,1fr)] md:gap-6">
+            <div class="self-start">
+              <div class="aspect-square w-full overflow-hidden rounded-2xl bg-white p-2 ring-1 ring-line">
+                @if (profile.qrImage) {
+                  <img [src]="profile.qrImage" alt="QR code linking to this portfolio" width="154" height="154"
+                       class="h-full w-full object-contain">
+                }
+              </div>
+              <p class="mt-2 text-center font-mono text-[10px] uppercase tracking-[.08em] text-muted">Scan to visit</p>
+            </div>
+
+            <div class="min-w-0">
+              <p [class]="firstLabel">Key skills</p>
+              <ul class="flex flex-wrap gap-1.5">
+                @for (skill of skills; track skill) {
+                  <li class="rounded-lg border border-line bg-card2 px-2 py-[3px] text-[12px] font-medium text-soft md:text-[12.5px]">{{ skill }}</li>
+                }
+              </ul>
+
+              <p [class]="sectionLabel">Projects</p>
+              <p class="text-[13px] leading-[1.6] text-text md:text-[14px]">{{ projects }}</p>
+
+              <p [class]="sectionLabel">Contact</p>
+              <dl class="space-y-1 text-[12.5px] md:text-[13.5px]">
+                <div class="flex gap-3">
+                  <dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-[20px] tracking-[.08em] text-muted">Email</dt>
+                  <dd class="min-w-0 break-all"><a [href]="'mailto:' + email" class="text-text underline decoration-line underline-offset-4 hover:decoration-current">{{ email }}</a></dd>
+                </div>
+                @for (link of contactLinks; track link.label) {
+                  <div class="flex gap-3">
+                    <dt class="w-[52px] shrink-0 font-mono text-[10.5px] uppercase leading-[20px] tracking-[.08em] text-muted">{{ link.label }}</dt>
+                    <dd class="min-w-0 break-all"><a [href]="link.url" target="_blank" rel="noopener" class="text-text underline decoration-line underline-offset-4 hover:decoration-current">{{ link.display }}</a></dd>
+                  </div>
+                }
+              </dl>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <app-pill color="g" [button]="true" (pressed)="saveContact()" cls="[--pill-py:7px]">Save contact</app-pill>
+                @if (resumeUrl) {
+                  <app-pill color="y" [href]="resumeUrl" [external]="true" cls="[--pill-py:7px]">Résumé</app-pill>
+                }
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="mt-4 flex justify-center">
+      <button type="button" (click)="flipped = !flipped"
+              class="pill pastel pill-md c-v gap-2 [--pill-py:8px] [--pill-px:18px] shadow-sm">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
+        </svg>
+        {{ flipped ? 'Show front' : 'Flip card' }}
+      </button>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,8 @@
+@let message = message$ | async;
+<div role="status" aria-live="polite"
+     class="pointer-events-none fixed left-1/2 z-50 -translate-x-1/2 bottom-[calc(84px+env(safe-area-inset-bottom))] md:bottom-[26px]">
+  <div [class]="'rounded-full bg-text px-4 py-2 text-[13.5px] font-medium text-bg shadow-lg transition-all duration-200 whitespace-nowrap '
+                + (message ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0')">
+    {{ last }}
+  </div>
+</div>

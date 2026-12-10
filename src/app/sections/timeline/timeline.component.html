@@ -1,0 +1,41 @@
+<section id="timeline" class="mt-12 md:mt-16">
+  <app-section-heading label="Timeline" />
+
+  @if ((isDesktop$ | async) && !printing) {
+    <p class="-mt-2 mb-4 text-[13px] text-muted">Click a role to open it.</p>
+    <div #row class="flex gap-3" (keydown)="onRowKey($event, row)">
+      @for (entry of entries; track entry.id; let first = $first; let last = $last) {
+        <div class="min-w-0" [style.flex]="(first || last ? '2.8' : '2.5') + ' 1 0%'">
+          <app-timeline-trigger [entry]="entry" [open]="isOpen(entry.id)" [desktop]="true"
+                                panelId="timeline-panel" (toggled)="toggleDesktop(entry.id)" />
+          <div [class]="'c-' + entry.color + ' relative mt-3 flex items-center gap-2 border-t border-line pt-2 font-mono text-[11px] text-[var(--cf)]'">
+            <span class="absolute -top-[5px] left-0 h-[9px] w-[9px] rounded-full bg-[var(--cf)]" aria-hidden="true"></span>
+            <span>{{ entry.dateLabel }}</span>
+            @if (entry.dateLabelEnd) {
+              <span class="ml-auto">{{ entry.dateLabelEnd }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+    @if (desktopEntry; as entry) {
+      <div id="timeline-panel" class="mt-5">
+        <app-timeline-panel [entry]="entry" [desktop]="true" />
+      </div>
+    }
+  } @else {
+    <div class="flex flex-col gap-[10px]">
+      @for (entry of reversed; track entry.id) {
+        <div>
+          <app-timeline-trigger [entry]="entry" [open]="printing || isOpen(entry.id)"
+                                [panelId]="'timeline-panel-' + entry.id" (toggled)="toggleMobile(entry.id)" />
+          @if (printing || isOpen(entry.id)) {
+            <div [id]="'timeline-panel-' + entry.id" class="mt-2">
+              <app-timeline-panel [entry]="entry" [desktop]="false" />
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+</section>

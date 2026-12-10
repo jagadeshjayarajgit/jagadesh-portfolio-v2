@@ -1,0 +1,15 @@
+@let progress = (progress$ | async) ?? 0;
+<div class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] md:mx-auto md:max-w-[1080px]" aria-hidden="true">
+  <div class="h-full origin-left bg-vf" [style.transform]="'scaleX(' + progress + ')'"></div>
+</div>
+@if (scrolledFar$ | async) {
+  <button type="button" aria-label="Back to top" (click)="toTop()"
+          class="fixed bottom-6 right-6 z-40 hidden h-11 w-11 items-center justify-center rounded-full p-[3px] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 md:flex"
+          [style.background]="'conic-gradient(var(--vf) ' + progress * 360 + 'deg, var(--line) 0)'">
+    <span class="flex h-full w-full items-center justify-center rounded-full bg-bg text-text">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" />
+      </svg>
+    </span>
+  </button>
+}

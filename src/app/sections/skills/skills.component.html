@@ -1,0 +1,15 @@
+<section id="skills" class="mt-12 md:mt-16">
+  <app-section-heading label="Skills" />
+  <div class="space-y-5 md:space-y-4">
+    @for (group of skills; track group.label) {
+      <div class="flex flex-col gap-2 md:flex-row md:items-start md:gap-4">
+        <h3 class="font-mono text-[12px] font-normal uppercase tracking-[.08em] text-muted md:w-[110px] md:shrink-0 md:pt-[7px]">{{ group.label }}</h3>
+        <ul class="flex flex-wrap gap-2">
+          @for (item of group.items; track item) {
+            <li class="inline-flex rounded-[10px] border border-line bg-card2 px-[14px] py-[7px] text-[13px] font-medium text-soft md:px-3 md:py-[5px] md:text-[13.5px]">{{ item }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>

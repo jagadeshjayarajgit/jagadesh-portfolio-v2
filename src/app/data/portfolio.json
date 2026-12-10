@@ -1,0 +1,246 @@
+{
+  "meta": {
+    "title": "Jagadesh Jayaraj – Software Developer Portfolio",
+    "description": "Java, Spring Boot and Angular developer in Chennai building enterprise hospital software.",
+    "updated": "December 2026"
+  },
+
+  "profile": {
+    "name": "Jagadesh Jayaraj",
+    "role": "Software developer · Chennai, India",
+    "city": "Chennai",
+    "timeZone": "Asia/Kolkata",
+    "intro": "I build and modernise enterprise hospital software with Java, Spring Boot and Angular.",
+    "photo": "images/jack-photo.png",
+    "photoAlt": "Jagadesh Jayaraj",
+    "qrImage": "images/portfolio-qr.png"
+  },
+
+  "links": {
+    "email": "jagadeshjayaraj11@gmail.com",
+    "github":   { "label": "GitHub",   "url": "https://github.com/jagadeshjayarajgit" },
+    "linkedin": { "label": "LinkedIn", "url": null },
+    "resume":   { "label": "Résumé",   "url": null }
+  },
+
+  "nav": [
+    { "id": "about",    "label": "About" },
+    { "id": "timeline", "label": "Timeline" },
+    { "id": "skills",   "label": "Skills" },
+    { "id": "work",     "label": "Work" },
+    { "id": "contact",  "label": "Contact" }
+  ],
+
+  "about": [
+    "I'm a software developer based in Chennai with two years of experience building enterprise web applications for a large hospital network, covering patient records, inventory management, clinical workflows and role-based approval systems.",
+    "I work mainly with Java, Spring Boot, Angular and a microservices architecture, and I enjoy turning slow legacy systems into fast, stable ones. Outside work I build backend systems of my own, like a multi-tenant IAM platform and a fair virtual queue engine. I started with Java backend training at bridgelabz after studying Computer Science and Engineering at SRM Institute of Science and Technology."
+  ],
+
+  "timeline": [
+    {
+      "id": "srm",
+      "color": "v",
+      "logo": { "image": "images/logo-srm.png", "color": "v" },
+      "org": "SRM Institute",
+      "subtitle": "B.Tech, Computer Science · 2020 – 2024",
+      "dateLabel": "2020",
+      "panelTitle": "B.Tech, Computer Science & Engineering · SRM Institute",
+      "panelMeta": "2020 → 2024 · Chennai",
+      "notes": [
+        { "type": "result",  "color": "g", "text": "CGPA 8.5 / 10" },
+        { "type": "project", "color": "v", "text": "Final-year project: Secure Smart Home Data Using Blockchain Technology with a Hash Algorithm" }
+      ]
+    },
+    {
+      "id": "bridgelabz",
+      "color": "b",
+      "logo": { "image": null, "monogram": "BL", "color": "b" },
+      "org": "bridgelabz",
+      "subtitle": "Software Developer Intern · Jan – Apr 2024",
+      "dateLabel": "Jan 2024",
+      "panelTitle": "Software Developer Intern · bridgelabz",
+      "panelMeta": "Jan → Apr 2024",
+      "notes": [
+        { "type": "learned", "color": "b", "text": "Intensive Java backend training programme" },
+        { "type": "learned", "color": "b", "text": "Spring Boot and microservices architecture" },
+        { "type": "learned", "color": "b", "text": "OOP principles and SOLID design" },
+        { "type": "learned", "color": "b", "text": "SQL data modelling, through structured assignments and hands-on exercises" }
+      ]
+    },
+    {
+      "id": "dr-agarwals",
+      "color": "y",
+      "logo": { "image": "images/logo-dr-agarwals.png", "color": "y" },
+      "org": "Dr. Agarwal's",
+      "subtitle": "Software Developer · Apr 2024 – Present",
+      "dateLabel": "Apr 2024",
+      "dateLabelEnd": "Present",
+      "panelTitle": "Software Developer · Dr. Agarwal's Health Care Limited",
+      "panelMeta": "Apr 2024 → present · Chennai",
+      "notes": [
+        { "type": "added",   "color": "g", "text": "Single-page EMR system for the whole network (in progress)" },
+        { "type": "added",   "color": "g", "text": "PWA for patient report management, cutting report retrieval time by 50%" },
+        { "type": "added",   "color": "g", "text": "Patient-facing web app for visit reports and medical records" },
+        { "type": "added",   "color": "g", "text": "Hospital Management System digitising workflows for 10+ hospital roles" },
+        { "type": "changed", "color": "y", "text": "Three legacy systems moved from .NET/PHP to Spring Boot and Angular" },
+        { "type": "fixed",   "color": "r", "text": "Crashes on large reports, by moving to asynchronous APIs" }
+      ],
+      "projects": [
+        { "name": "Legacy System Migration",    "timing": "18 months", "color": "g" },
+        { "name": "PWA – Patient Report",       "timing": null,        "color": "b" },
+        { "name": "Patient-Facing Visit App",   "timing": null,        "color": "v" },
+        { "name": "Hospital Management System", "timing": null,        "color": "y" },
+        { "name": "EMR System",                 "timing": "in progress", "color": "r" }
+      ]
+    }
+  ],
+
+  "skills": [
+    { "label": "Languages",  "items": ["Java", "JavaScript", "TypeScript", "HTML", "CSS", "SQL"] },
+    { "label": "Frameworks", "items": ["Spring Boot", "Spring", "Spring MVC", "Hibernate", "Angular"] },
+    { "label": "Tools",      "items": ["Git", "Maven", "JUnit", "REST APIs", "Redis", "WebSockets", "PostgreSQL", "Docker"] },
+    { "label": "Concepts",   "items": ["OOP", "SOLID", "Microservice architecture", "Database design", "RBAC", "OAuth2 & JWT"] },
+    { "label": "AI tools",   "items": ["Claude Code", "Codex", "Cursor"] },
+    { "label": "Certified",  "items": ["AWS Certified Cloud Practitioner"] }
+  ],
+
+  "work": [
+    {
+      "id": "dr-agarwals",
+      "company": "Dr. Agarwal's Health Care Limited",
+      "subtitle": "Software Developer · Apr 2024 – Present · Chennai",
+      "logo": { "image": "images/logo-dr-agarwals.png", "color": "y" },
+      "projects": [
+        {
+          "id": "legacy-migration", "num": "01", "title": "Legacy System Migration", "tag": "18 months", "color": "g",
+          "points": [
+            "3 hospital systems moved off .NET and PHP",
+            "Now on Spring Boot microservices and Angular",
+            "Large reports no longer crash"
+          ],
+          "overview": "Three hospital systems, Patient Reports, Penta and YPP Billings, were running as older .NET and PHP monoliths. Over 18 months I contributed to moving them onto a Spring Boot microservices backend with an Angular front end.",
+          "did": [
+            "Helped split the old monoliths into Spring Boot microservices",
+            "Rebuilt the user-facing screens in Angular",
+            "Converted synchronous APIs to an asynchronous architecture, so large report loads no longer crashed the system"
+          ],
+          "diagram": [".NET / PHP monolith", "Spring Boot services", "Async APIs", "Angular UI"],
+          "highlightIndex": 1,
+          "result": "System crashes on large report loads were eliminated, giving the hospital network a more stable, scalable platform.",
+          "stack": [
+            { "name": "Java", "color": "y" }, { "name": "Spring Boot", "color": "g" },
+            { "name": "Microservices", "color": "v" }, { "name": "Angular", "color": "b" }
+          ]
+        },
+        {
+          "id": "pwa-patient-report", "num": "02", "title": "PWA – Patient Report", "tag": "PWA", "color": "b",
+          "points": ["Progressive web app for patient report management", "Report retrieval 50% faster", "Used by 500+ healthcare professionals"],
+          "overview": "A progressive web app for managing patient reports, built so doctors and hospital staff can get to a report faster.",
+          "did": ["Engineered the app as a PWA", "Focused on making report retrieval quicker for clinical staff"],
+          "result": "Cut report retrieval time by 50% for 500+ healthcare professionals."
+        },
+        {
+          "id": "patient-visit-app", "num": "03", "title": "Patient-Facing Visit App", "tag": "Patient app", "color": "v",
+          "points": ["Patients get their visit reports and medical records on demand", "Live across all Dr. Agarwal's branches"],
+          "overview": "A patient-facing web app that gives on-demand access to visit reports and medical records across all Dr. Agarwal's hospital branches.",
+          "did": ["Deployed the app across every hospital branch"],
+          "result": "Patients no longer depend on front-desk staff to get their reports."
+        },
+        {
+          "id": "hospital-management", "num": "04", "title": "Hospital Management System", "tag": "Operations", "color": "y",
+          "points": ["Digitised workflows for 10+ hospital roles", "Replaced paper-based processes", "Approvals, refunds, IP bookings, insurance and inventory"],
+          "overview": "A Hospital Management System that digitises day-to-day operations across the network, covering patient management, clinical workflows and multi-role hospital operations.",
+          "did": [
+            "Built workflows for 10+ hospital roles",
+            "Replaced paper-based processes for approvals, refunds, IP bookings, insurance pre-authorisation and inventory tracking"
+          ],
+          "result": "Processes that were entirely on paper now run digitally."
+        },
+        {
+          "id": "emr", "num": "05", "title": "EMR System", "tag": "In progress", "color": "r", "wip": true,
+          "points": ["Single-page electronic medical record", "For the entire Dr. Agarwal's network", "Being built right now"],
+          "overview": "A single-page EMR system for the entire Dr. Agarwal's network that brings fragmented workflows together into one unified past and present view of the patient.",
+          "did": ["Consolidating fragmented clinical workflows into a single page", "Designing a unified past/present patient view"],
+          "result": "Aims to reduce the time doctors spend on consultation documentation."
+        }
+      ]
+    },
+    {
+      "id": "personal",
+      "company": "Personal projects",
+      "subtitle": "Built on my own",
+      "logo": { "image": null, "monogram": "P", "color": "y" },
+      "projects": [
+        {
+          "id": "interstellar-iam", "num": "01", "title": "Interstellar IAM", "tag": "IAM platform", "color": "v",
+          "links": [
+            { "label": "Live site", "url": "https://interstellar-fe.onrender.com/login"  },
+            { "label": "Source code", "url": null }
+          ],
+          "points": ["Self-hostable multi-tenant IAM platform", "Fine-grained role-based access control", "Google OAuth2 and email/password login"],
+          "overview": "A self-hostable, multi-tenant identity and access management platform that lets organisations manage users, roles and permissions across branches and applications.",
+          "did": [
+            "Built it with Java 17, Spring Boot 3.5 and PostgreSQL",
+            "Implemented fine-grained Role-Based Access Control (RBAC)",
+            "Added dual JWT authentication with Google OAuth2 and email/password support",
+            "Secured 25+ REST APIs with real-time permission checks across user memberships and roles",
+            "Containerised it with Docker and deployed on Render.com with a managed PostgreSQL database and CI/CD via GitHub"
+          ],
+          "diagram": ["Google OAuth2 / email login", "JWT auth", "RBAC permission checks", "PostgreSQL"],
+          "highlightIndex": 2,
+          "stack": [
+            { "name": "Java 17", "color": "y" }, { "name": "Spring Boot 3.5", "color": "g" },
+            { "name": "PostgreSQL", "color": "b" }, { "name": "OAuth2 & JWT", "color": "v" },
+            { "name": "Docker", "color": "r" }
+          ]
+        },
+        {
+          "id": "vantage-queue", "num": "02", "title": "Vantage Virtual Queue", "tag": "Queue engine", "color": "g",
+          "links": [
+            { "label": "Live site", "url": null},
+            { "label": "Source code", "url": null }
+          ],
+          "points": ["Pluggable fair virtual queue for high-demand ticket booking", "Swappable fairness algorithms", "Live queue position over WebSockets"],
+          "overview": "Vantage is a pluggable, fair virtual queue engine for high-demand ticket booking, where many users arrive at once and need a fair place in line.",
+          "did": [
+            "Built it with Java 17, Spring Boot 3.5, Redis and WebSockets",
+            "Designed swappable fairness algorithms: FIFO, Lottery, Priority Queue and Token Bucket",
+            "Used Redis sorted sets and atomic operations to stay consistent under concurrent load",
+            "Implemented real-time queue position updates via WebSockets and STOMP for live client-side tracking"
+          ],
+          "diagram": ["Angular client", "WebSockets / STOMP", "Spring Boot queue engine", "Redis sorted sets"],
+          "highlightIndex": 2,
+          "stack": [
+            { "name": "Java 17", "color": "y" }, { "name": "Spring Boot 3.5", "color": "g" },
+            { "name": "Redis", "color": "r" }, { "name": "WebSockets", "color": "v" },
+            { "name": "Angular", "color": "b" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "srm",
+      "company": "SRM Institute of Science and Technology",
+      "subtitle": "Academic project · B.Tech CSE · 2020 – 2024",
+      "logo": { "image": "images/logo-srm.png", "color": "v" },
+      "projects": [
+        {
+          "id": "smart-home-security", "num": "01", "title": "Secure Smart Home Data", "tag": "Final-year project", "color": "v",
+          "points": ["Keeps smart-home data secure", "Uses blockchain and a hash algorithm"],
+          "overview": "My final-year B.Tech project: securing smart-home data using blockchain technology with a hash algorithm.",
+          "todo":""
+        }
+      ]
+    }
+  ],
+
+  "card": {
+    "label": "Digital card",
+    "skills": ["Java", "Spring Boot", "Angular", "Microservices", "Redis", "PostgreSQL", "REST APIs", "Docker"],
+    "projects": ["Legacy System Migration", "PWA – Patient Report", "Hospital Management System", "EMR System", "Interstellar IAM", "Vantage Virtual Queue"]
+  },
+
+  "contact": { "heading": "Let's talk" },
+
+  "footer": { "text": "Hand-built with Angular and Tailwind CSS" }
+}

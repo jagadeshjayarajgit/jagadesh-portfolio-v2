@@ -1,0 +1,9 @@
+@if (logo.image) {
+  <img [src]="logo.image" [width]="size" [height]="size" alt="" loading="lazy" decoding="async"
+       [class]="radius + ' border border-line bg-card object-cover'"
+       [style.width.px]="size" [style.height.px]="size">
+} @else {
+  <span [class]="'c-' + logo.color + ' ' + radius + ' inline-flex items-center justify-center bg-[var(--c)] font-bold text-[var(--cf)] ring-1 ring-[color-mix(in_srgb,var(--cf)_20%,transparent)]'"
+        [style.width.px]="size" [style.height.px]="size" [style.font-size.px]="fontSize"
+        aria-hidden="true">{{ logo.monogram }}</span>
+}

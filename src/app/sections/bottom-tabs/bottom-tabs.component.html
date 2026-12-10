@@ -1,0 +1,12 @@
+@let active = activeId$ | async;
+<nav aria-label="Sections"
+     class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] px-2 pt-2 pb-[calc(8px+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden">
+  <div class="grid gap-1" [style.grid-template-columns]="'repeat(' + nav.length + ', minmax(0, 1fr))'">
+    @for (item of nav; track item.id) {
+      <a [href]="'#' + item.id"
+         [attr.aria-current]="active === item.id ? 'true' : null"
+         [class]="'flex min-h-11 items-center justify-center rounded-xl px-1 text-[12.5px] font-semibold transition-colors duration-200 '
+                  + (active === item.id ? 'bg-v text-vf' : 'text-muted')">{{ item.label }}</a>
+    }
+  </div>
+</nav>

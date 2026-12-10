@@ -1,0 +1,8 @@
+<section id="about" class="mt-12 md:mt-16">
+  <app-section-heading label="About" />
+  <div class="space-y-4">
+    @for (paragraph of about; track $index) {
+      <p class="text-[16px] leading-[1.7] text-soft md:text-[16.5px] md:leading-[1.75]">{{ paragraph }}</p>
+    }
+  </div>
+</section>

@@ -1,0 +1,14 @@
+@let active = activeId$ | async;
+<header class="flex items-center gap-4 border-b border-line bg-[color-mix(in_srgb,var(--bg)_90%,transparent)] px-[18px] pb-3 pt-[calc(12px+env(safe-area-inset-top))] backdrop-blur-md md:px-8 lg:px-12">
+  <a href="#" class="truncate text-[15px] font-semibold tracking-[-0.01em] text-text">{{ name }}</a>
+  <nav class="ml-auto hidden items-center gap-5 md:flex" aria-label="Sections">
+    @for (item of nav; track item.id) {
+      <a [href]="'#' + item.id"
+         [attr.aria-current]="active === item.id ? 'true' : null"
+         [class]="'text-[13.5px] font-medium transition-colors duration-200 ' + (active === item.id ? 'text-text' : 'text-muted hover:text-text')">{{ item.label }}</a>
+    }
+  </nav>
+  <div class="ml-auto md:ml-0">
+    <app-theme-toggle />
+  </div>
+</header>

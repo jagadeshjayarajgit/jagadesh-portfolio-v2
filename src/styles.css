@@ -1,1 +1,104 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --bg:#ffffff; --text:#14171f; --muted:#667085; --soft:#4a5160;
+  --line:#e8eaf0; --card:#ffffff; --card2:#f6f7fa;
+  --y:#fdf0cf; --yf:#a67d44;
+  --b:#e1eaf5; --bf:#53657a;
+  --g:#d9eed3; --gf:#3b7229;
+  --v:#e1e6fa; --vf:#3a4989;
+  --r:#f7dcdc; --rf:#a35a5a;
+}
+[data-theme=dark] {
+  --bg:#0e1014; --text:#eceef2; --muted:#8c93a3; --soft:#b5bac6;
+  --line:#242832; --card:#14171d; --card2:#1a1e26;
+  --y:#3a2f17; --yf:#f0cd86;
+  --b:#1f2b3a; --bf:#9db6d3;
+  --g:#1d3322; --gf:#9fd68b;
+  --v:#252a4a; --vf:#aab6f2;
+  --r:#3d2224; --rf:#f0a9a9;
+}
+
+@theme inline {
+  --color-bg: var(--bg);   --color-text: var(--text);  --color-muted: var(--muted); --color-soft: var(--soft);
+  --color-line: var(--line); --color-card: var(--card); --color-card2: var(--card2);
+  --color-y: var(--y); --color-yf: var(--yf); --color-b: var(--b); --color-bf: var(--bf);
+  --color-g: var(--g); --color-gf: var(--gf); --color-v: var(--v); --color-vf: var(--vf);
+  --color-r: var(--r); --color-rf: var(--rf);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html { background: var(--card2); scroll-behavior: smooth; scroll-padding-top: 74px; }
+body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6;
+       -webkit-font-smoothing: antialiased; transition: background .2s, color .2s; overflow-x: hidden; }
+::selection { background: var(--v); color: var(--vf); }
+:focus-visible { outline: 2px solid var(--vf); outline-offset: 3px; border-radius: 8px; }
+
+.c-y { --c: var(--y); --cf: var(--yf); }
+.c-b { --c: var(--b); --cf: var(--bf); }
+.c-g { --c: var(--g); --cf: var(--gf); }
+.c-v { --c: var(--v); --cf: var(--vf); }
+.c-r { --c: var(--r); --cf: var(--rf); }
+
+.pastel {
+  background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 55%, var(--bg)));
+  color: var(--cf);
+}
+
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 600; line-height: 1.4; white-space: nowrap; text-decoration: none;
+  cursor: pointer; transition: filter .15s;
+}
+span.pill { cursor: default; }
+.pill:hover { filter: brightness(.97); }
+
+@utility pill-md {
+  border-radius: 14px;
+  padding: var(--pill-py, 6px) var(--pill-px, 14px);
+  font-size: 13.5px;
+}
+@utility pill-sm {
+  border-radius: 10px;
+  padding: var(--pill-py, 3px) var(--pill-px, 10px);
+  font-size: 12px;
+}
+
+.skip-link {
+  position: absolute; left: 12px; top: -60px; z-index: 100;
+  background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 10px;
+  font-size: 13.5px; font-weight: 600; transition: top .15s;
+}
+.skip-link:focus { top: 12px; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+.card:not([open]):hover { background: color-mix(in srgb, var(--c) 22%, var(--card)); }
+
+kbd {
+  display: inline-block; min-width: 20px; padding: 0 6px; border: 1px solid var(--line);
+  border-bottom-width: 2px; border-radius: 6px; background: var(--card2); color: var(--soft);
+  font-family: var(--font-mono); font-size: 11px; line-height: 18px; text-align: center;
+}
+
+@keyframes id-card-in {
+  from { opacity: 0; transform: translateY(18px) scale(.95); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes id-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+dialog[open] .id-card-in { animation: id-card-in .32s cubic-bezier(.2, .8, .2, 1); }
+dialog[open]::backdrop { animation: id-backdrop-in .22s ease-out; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } *,*::before,*::after { animation: none !important; transition: none !important } }
+@media print {
+  app-bottom-tabs, app-topbar, app-scroll-progress, app-toast, app-id-card { display: none !important }
+  :root, [data-theme=dark] { --bg:#ffffff; --text:#000000; --muted:#333333; --soft:#111111; --card:#ffffff; --card2:#ffffff; --line:#cccccc; }
+  html, body { background: #ffffff !important; color: #000000 !important; }
+}

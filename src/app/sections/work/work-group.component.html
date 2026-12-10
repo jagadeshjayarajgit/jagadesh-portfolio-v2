@@ -1,0 +1,13 @@
+<div class="mb-4 flex items-center gap-3">
+  <app-logo [logo]="group.logo" [size]="36" shape="square" />
+  <div class="min-w-0">
+    <p class="text-[17px] font-semibold leading-snug">{{ group.company }}</p>
+    <p class="text-[13px] text-muted">{{ group.subtitle }}</p>
+  </div>
+</div>
+<div class="flex flex-col gap-3">
+  @for (project of group.projects; track project.id) {
+    <app-project-card [project]="project" [open]="openIds.has(project.id)"
+                      (toggled)="toggled.emit({ id: project.id, open: $event })" />
+  }
+</div>

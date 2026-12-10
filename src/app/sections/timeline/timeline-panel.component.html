@@ -1,0 +1,40 @@
+<div class="rounded-2xl border border-line bg-card p-4 md:p-6">
+  @if (desktop) {
+    <div class="mb-5 flex items-center gap-3">
+      <app-logo [logo]="entry.logo" [size]="36" />
+      <h3 class="min-w-0 text-[18px] font-semibold leading-snug">{{ entry.panelTitle }}</h3>
+      <p class="ml-auto shrink-0 pl-3 font-mono text-[11.5px] text-muted">{{ entry.panelMeta }}</p>
+    </div>
+  } @else {
+    <div class="mb-4">
+      <h3 class="text-[15.5px] font-semibold leading-snug">{{ entry.panelTitle }}</h3>
+      <p class="mt-1 font-mono text-[11.5px] text-muted">{{ entry.panelMeta }}</p>
+    </div>
+  }
+
+  <ul class="space-y-3 md:space-y-2.5">
+    @for (note of entry.notes; track $index) {
+      <li class="flex flex-col items-start gap-1.5 md:grid md:grid-cols-[78px_minmax(0,1fr)] md:items-baseline md:gap-3">
+        <app-pill [color]="note.color" size="sm">{{ note.type }}</app-pill>
+        <span class="text-[14.5px] leading-[1.6] text-soft">{{ note.text }}</span>
+      </li>
+    }
+  </ul>
+
+  @if (entry.projects?.length) {
+    <p class="mb-1 mt-6 font-mono text-[11px] uppercase tracking-[.08em] text-muted">Projects &amp; timings</p>
+    <ul>
+      @for (project of entry.projects; track project.name) {
+        <li [class]="'c-' + project.color + ' flex items-center gap-3 border-t border-line py-2.5 text-[14px]'">
+          <span class="h-2 w-2 shrink-0 rounded-full bg-[var(--cf)]" aria-hidden="true"></span>
+          <span class="min-w-0 flex-1 text-text">{{ project.name }}</span>
+          @if (project.timing === null) {
+            <span class="shrink-0 font-mono text-[12px] italic text-muted"></span>
+          } @else {
+            <span class="shrink-0 text-right font-mono text-[12px] text-soft">{{ project.timing }}</span>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>
