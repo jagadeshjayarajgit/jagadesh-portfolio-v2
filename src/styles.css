@@ -27,7 +27,7 @@
   --color-y: var(--y); --color-yf: var(--yf); --color-b: var(--b); --color-bf: var(--bf);
   --color-g: var(--g); --color-gf: var(--gf); --color-v: var(--v); --color-vf: var(--vf);
   --color-r: var(--r); --color-rf: var(--rf);
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Tamil", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 

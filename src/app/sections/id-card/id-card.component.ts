@@ -80,6 +80,23 @@ export class IdCardComponent implements OnInit, OnDestroy {
     }
   }
 
+  private async captureFace(face: HTMLElement, options: Parameters<typeof toCanvas>[1]): Promise<HTMLCanvasElement> {
+    const stage = document.createElement('div');
+    stage.className = '@container';
+    stage.style.cssText = 'position:fixed;left:-10000px;top:0;width:680px;pointer-events:none;';
+    const copy = face.cloneNode(true) as HTMLElement;
+    copy.removeAttribute('inert');
+    copy.removeAttribute('aria-hidden');
+    stage.appendChild(copy);
+    document.body.appendChild(stage);
+    try {
+      await Promise.all(Array.from(copy.querySelectorAll('img')).map(img => img.decode().catch(() => undefined)));
+      return await toCanvas(copy, options);
+    } finally {
+      stage.remove();
+    }
+  }
+
   async saveCard(): Promise<void> {
     if (this.saving) {
       return;
@@ -92,8 +109,8 @@ export class IdCardComponent implements OnInit, OnDestroy {
         style: { transform: 'none', boxShadow: 'none', margin: '0' },
         filter: (node: HTMLElement) => !(node instanceof HTMLElement && 'exportSkip' in node.dataset)
       };
-      const front = await toCanvas(this.frontRef.nativeElement, options);
-      const back = await toCanvas(this.backRef.nativeElement, options);
+      const front = await this.captureFace(this.frontRef.nativeElement, options);
+      const back = await this.captureFace(this.backRef.nativeElement, options);
 
       const pad = 64;
       const gap = 48;

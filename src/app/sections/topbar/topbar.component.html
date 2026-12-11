@@ -8,7 +8,8 @@
          [class]="'text-[13.5px] font-medium transition-colors duration-200 ' + (active === item.id ? 'text-text' : 'text-muted hover:text-text')">{{ item.label }}</a>
     }
   </nav>
-  <div class="ml-auto md:ml-0">
+  <div class="ml-auto flex items-center gap-2 md:ml-0">
+    <app-language-switch />
     <app-theme-toggle />
   </div>
 </header>

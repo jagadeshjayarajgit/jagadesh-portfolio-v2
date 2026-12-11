@@ -1,4 +1,5 @@
-import data from './portfolio.json';
+import english from './portfolio.json';
+import tamil from './portfolio-tamil.json';
 
 export type PillColor = 'y' | 'b' | 'g' | 'v' | 'r';
 
@@ -57,5 +58,17 @@ export interface Portfolio {
   contact: { heading: string };
   footer: { text: string };
 }
-export const PORTFOLIO: Portfolio = data as Portfolio;
+export type Language = 'en' | 'ta';
+export const LANGUAGE_KEY = 'pf-lang';
+
+function readLanguage(): Language {
+  try {
+    return localStorage.getItem(LANGUAGE_KEY) === 'ta' ? 'ta' : 'en';
+  } catch {
+    return 'en';
+  }
+}
+
+export const LANGUAGE: Language = readLanguage();
+export const PORTFOLIO: Portfolio = (LANGUAGE === 'ta' ? tamil : english) as Portfolio;
 export const RESUME_FILE_NAME = (PORTFOLIO.links.resume.url || 'resume.pdf').split('/').pop() || 'resume.pdf';
